@@ -56,13 +56,13 @@ $f(x-\gamma\nabla f(x))\le f(x)-\gamma\bigl(1-\frac{L\gamma}{2}\bigr)\norm{\nabl
 (подстановка в мажорирование; коэффициент максимален при $1/L$, при
 $\gamma\ge2/L$ гарантии нет). **Три режима сходимости** при $\gamma=1/L$,
 $R=\norm{x^0-x^{*}}$:
-$$\min_{k<N}\norm{\nabla f(x^k)}\le\sqrt{\tfrac{2L(f(x^0)-f_*)}{N}};\
-f(\bar x^N)-f^{*}\le\tfrac{LR^2}{2N}\ (\text{выпуклый, }\bar x^N=\tfrac1N\textstyle\sum x^k);$$
-$$f(x^N)-f^{*}\le\tfrac{LR^2}{2}\min\bigl\{\tfrac1N,(1-\tfrac{\mu}{L})^{N}\bigr\},\
-\norm{x^N-x^{*}}\le R\bigl(1-\tfrac{\mu}{L}\bigr)^{N/2}.$$
+$$\min_{k<N}\norm{\nabla f(x^k)}\le\sqrt{\tfrac{2L(f(x^0)-f_*)}{N}};$$
+$$f(\bar x^N)-f^{*}\le\tfrac{LR^2}{2N}\ (\text{выпуклый, }\bar x^N=\tfrac1N\textstyle\sum x^k);$$
+$$f(x^N)-f^{*}\le\tfrac{LR^2}{2}\min\bigl\{\tfrac1N,(1-\tfrac{\mu}{L})^{N}\bigr\},$$
+$$\norm{x^N-x^{*}}\le R\bigl(1-\tfrac{\mu}{L}\bigr)^{N/2}.$$
 *Идея:* телескопическая сумма леммы спуска (невыпуклый); рекурсия для
 $\norm{x^{k+1}-x^{*}}^2$ с выпуклостью и телескопирование (выпуклый);
-приём $g=f-\frac{\mu}{2}\norm{\cdot}^2$ (выпуклая, $(L-\mu)$-гладкая) с
+приём $g=f-\tfrac{\mu}{2}\norm{\cdot}^2$ (выпуклая, $(L-\mu)$-гладкая) с
 кокоэрцитивностью (сильно выпуклый). Оценки точны по порядку. Контрпримеры
 существенности посылок (у Поляка): без липшицевости расходится ($\abs{x}^{2+\varepsilon}$),
 без ограниченности снизу градиент не нуль, шаг $2/L$ колеблется, без сильной
@@ -123,8 +123,8 @@ method*, у Голуба и Ван Лоуна).
 $h^0,\dots,h^m$ **$A$-сопряжены** (англ. *conjugate*): $\scal{Ah^i}{h^j}=0$
 при $i\ne j$. Итерация:
 $$x^{k+1}=x^k+\gamma_kh^k,\quad
-\gamma_k=-\frac{\scal{\nabla\varphi(x^k)}{h^k}}{\scal{Ah^k}{h^k}};\qquad
-h^{k+1}=-\nabla\varphi(x^{k+1})+\beta_kh^k,\quad
+\gamma_k=-\frac{\scal{\nabla\varphi(x^k)}{h^k}}{\scal{Ah^k}{h^k}};$$
+$$h^{k+1}=-\nabla\varphi(x^{k+1})+\beta_kh^k,\quad
 \beta_k=\frac{\norm{\nabla\varphi(x^{k+1})}^2}{\norm{\nabla\varphi(x^k)}^2}.$$
 Градиенты попарно ортогональны, направления $A$-сопряжены
 (индукция с телескопической суммой
