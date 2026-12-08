@@ -45,7 +45,7 @@ for src in questions/*/theory.md questions/*/slides.md questions/*/short.md ques
   pdf="${src%.md}.pdf"
   if [ -e "$pdf" ] && [ "$src" -nt "$pdf" ]; then bad "$pdf старше $src — нужен make"; fi
 done
-# Единый сборник question-shorts.pdf склеивается из всех short.md инструментом
+# Единый сборник questions-short.pdf склеивается из всех short.md инструментом
 # tools/shorts.sh: свежесть сверяется с самым новым из них (инструмент читает
 # short.md, а не PDF) и со всеми остальными источниками сборника из Makefile-зависимостей
 # — правка легенды (страница обозначений) или преамбулы иначе пройдёт
@@ -54,8 +54,18 @@ latest_short=$(ls -t questions/*/short.md 2>/dev/null | head -1)
 for src in "$latest_short" tools/shorts.sh build/defaults-short.yaml \
            build/preamble-theory.tex build/preamble-short.tex build/preamble-shortscover.tex; do
   [ -n "$src" ] && [ -e "$src" ] || continue
-  if [ -e question-shorts.pdf ] && [ "$src" -nt question-shorts.pdf ]; then
-    bad "question-shorts.pdf старше $src — нужен make"
+  if [ -e questions-short.pdf ] && [ "$src" -nt questions-short.pdf ]; then
+    bad "questions-short.pdf старше $src — нужен make"
+  fi
+done
+# То же для questions-simple.pdf: свежесть против самого нового simple.md и
+# всех прочих источников сборника (зеркало shorts-гейта выше).
+latest_simple=$(ls -t questions/*/simple.md 2>/dev/null | head -1)
+for src in "$latest_simple" tools/simples.sh build/defaults-simple.yaml \
+           build/preamble-theory.tex build/preamble-simple.tex build/preamble-shortscover.tex; do
+  [ -n "$src" ] && [ -e "$src" ] || continue
+  if [ -e questions-simple.pdf ] && [ "$src" -nt questions-simple.pdf ]; then
+    bad "questions-simple.pdf старше $src — нужен make"
   fi
 done
 for src in questions/*/examples.py; do
