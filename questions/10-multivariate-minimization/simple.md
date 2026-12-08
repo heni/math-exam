@@ -57,8 +57,8 @@ $f(x-\gamma\nabla f(x))\le f(x)-\gamma\bigl(1-\frac{L\gamma}{2}\bigr)\norm{\nabl
 $\gamma\ge2/L$ гарантии нет). **Три режима сходимости** при $\gamma=1/L$,
 $R=\norm{x^0-x^{*}}$:
 $$\min_{k<N}\norm{\nabla f(x^k)}\le\sqrt{\tfrac{2L(f(x^0)-f_*)}{N}};\
-f(\bar x^N)-f^{*}\le\tfrac{LR^2}{2N}\ (\text{выпуклый, }\bar x^N=\tfrac1N\textstyle\sum x^k);\
-f(x^N)-f^{*}\le\tfrac{LR^2}{2}\min\bigl\{\tfrac1N,(1-\tfrac{\mu}{L})^{N}\bigr\},\
+f(\bar x^N)-f^{*}\le\tfrac{LR^2}{2N}\ (\text{выпуклый, }\bar x^N=\tfrac1N\textstyle\sum x^k);$$
+$$f(x^N)-f^{*}\le\tfrac{LR^2}{2}\min\bigl\{\tfrac1N,(1-\tfrac{\mu}{L})^{N}\bigr\},\
 \norm{x^N-x^{*}}\le R\bigl(1-\tfrac{\mu}{L}\bigr)^{N/2}.$$
 *Идея:* телескопическая сумма леммы спуска (невыпуклый); рекурсия для
 $\norm{x^{k+1}-x^{*}}^2$ с выпуклостью и телескопирование (выпуклый);

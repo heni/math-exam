@@ -171,8 +171,8 @@ $J_\alpha(f)=\sum_{i=0}^{n+1}(y_i-f(x_i))^2+\alpha\int_a^b\abs{f''(t)}^2dt$.
 естественных кубических сплайнов ($s=\sum_j\beta_jN_j$),
 $\mathbf{N}=[N_j(x_i)]$, $\Omega_N=[\int_a^bN_j''N_k''\,dt]$ — матрица Грама
 вторых производных, нормальные уравнения дают
-$$\hat\beta=\bigl(\mathbf{N}^{\mathsf T}\mathbf{N}+\alpha\Omega_N\bigr)^{-1}\mathbf{N}^{\mathsf T}y,\qquad
-\hat y=S_\alpha y,\quad S_\alpha=\mathbf{N}\bigl(\mathbf{N}^{\mathsf T}\mathbf{N}+\alpha\Omega_N\bigr)^{-1}\mathbf{N}^{\mathsf T}\succ0.$$
+$$\hat\beta=\bigl(\mathbf{N}^{\mathsf T}\mathbf{N}+\alpha\Omega_N\bigr)^{-1}\mathbf{N}^{\mathsf T}y,$$
+$$\hat y=S_\alpha y,\qquad S_\alpha=\mathbf{N}\bigl(\mathbf{N}^{\mathsf T}\mathbf{N}+\alpha\Omega_N\bigr)^{-1}\mathbf{N}^{\mathsf T}\succ0.$$
 **Эффективное число степеней свободы** (англ. *effective degrees of freedom*)
 $\operatorname{df}_\alpha=\tr S_\alpha$
 убывает от $n+2$ до $2$. Параметр $\alpha$ выбирается перекрёстной проверкой
