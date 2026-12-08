@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сборка единого question-shorts.pdf: склеивает short.md всех вопросов в один
+# Сборка единого questions-short.pdf: склеивает short.md всех вопросов в один
 # markdown с заголовком «# Вопрос NN. ...» на каждый вопрос и \newpage между
 # ними. Использование: bash tools/shorts.sh > <combined.md>
 set -euo pipefail

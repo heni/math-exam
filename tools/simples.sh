@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сборка единого question-simples.pdf: склеивает simple.md всех вопросов в
+# Сборка единого questions-simple.pdf: склеивает simple.md всех вопросов в
 # один markdown с заголовком «# Вопрос NN. ...» на каждый вопрос и \newpage
 # между ними. Использование: bash tools/simples.sh > <combined.md>
 set -euo pipefail
@@ -44,7 +44,9 @@ for md in questions/*/simple.md; do
   printf '\n\\newpage\n\n'
   printf '# %s\n\n' "$title"
   # Тело без YAML-шапки: simple.md начинается с блока --- ... --- (title и
-  # subtitle остаются в шапке и в склейку не попадают).
-  sed -n '/^---$/,/^---$/d; p' "$md" | sed '1{/^$/d}'
+  # subtitle остаются в шапке и в склейку не попадают). Заголовки разделов
+  # тела понижаем на уровень (# -> ##): в склейке первый уровень занимают
+  # только названия вопросов, чтобы оглавление перечисляло только их.
+  sed -n '/^---$/,/^---$/d; p' "$md" | sed '1{/^$/d}' | sed 's/^# /## /'
   printf '\n'
 done

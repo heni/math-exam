@@ -46,7 +46,7 @@ NB_OUT     := $(NB_SRC:.py=.ipynb)
 # Ноутбуки первыми: они строят картинки, которые вставляют конспект и слайды.
 # При обратном порядке PDF собирается раньше своей картинки и показывает
 # прошлую версию графика, выглядя при этом свежим (ловится tools/check.sh, п. 3).
-all: notebooks theory slides short simple question-shorts.pdf question-simples.pdf
+all: notebooks theory slides short simple questions-short.pdf questions-simple.pdf
 
 theory:    $(THEORY_PDF)
 slides:    $(SLIDES_PDF)
@@ -86,9 +86,9 @@ questions/%/simple.pdf: questions/%/simple.md $(SIMPLE_YAML) build/preamble-theo
 
 # Единый PDF со всеми краткими планами: склейка short.md вопросов в том
 # порядке, в котором они идут в программе (каталоги zero-padded).
-question-shorts.pdf: $(SHORT_SRC) $(SHORT_YAML) build/preamble-theory.tex build/preamble-short.tex build/preamble-shortscover.tex tools/shorts.sh
-	@echo "==> question-shorts"
-	@tmp=$$(mktemp /tmp/question-shorts-XXXX.md); \
+questions-short.pdf: $(SHORT_SRC) $(SHORT_YAML) build/preamble-theory.tex build/preamble-short.tex build/preamble-shortscover.tex tools/shorts.sh
+	@echo "==> questions-short"
+	@tmp=$$(mktemp /tmp/questions-short-XXXX.md); \
 	bash tools/shorts.sh > "$$tmp"; \
 	$(PANDOC) "$$tmp" --defaults $(SHORT_YAML) --toc --toc-depth=1 \
 		--number-sections=false \
@@ -100,10 +100,10 @@ question-shorts.pdf: $(SHORT_SRC) $(SHORT_YAML) build/preamble-theory.tex build/
 	rm -f "$$tmp"
 
 # Единый PDF со всеми мини-конспектами: склейка simple.md вопросов в том же
-# порядке. Обложка та же, что у question-shorts (лого в titlehead).
-question-simples.pdf: $(SIMPLE_SRC) $(SIMPLE_YAML) build/preamble-theory.tex build/preamble-simple.tex build/preamble-shortscover.tex tools/simples.sh
-	@echo "==> question-simples"
-	@tmp=$$(mktemp /tmp/question-simples-XXXX.md); \
+# порядке. Обложка та же, что у questions-short (лого в titlehead).
+questions-simple.pdf: $(SIMPLE_SRC) $(SIMPLE_YAML) build/preamble-theory.tex build/preamble-simple.tex build/preamble-shortscover.tex tools/simples.sh
+	@echo "==> questions-simple"
+	@tmp=$$(mktemp /tmp/questions-simple-XXXX.md); \
 	bash tools/simples.sh > "$$tmp"; \
 	$(PANDOC) "$$tmp" --defaults $(SIMPLE_YAML) --toc --toc-depth=1 \
 		--number-sections=false \
@@ -162,7 +162,7 @@ clean:
 # Полная очистка — редкая операция (пересборка всего с нуля):
 # артефакты закоммичены как доставляемые, их удаление затрагивает все вопросы.
 cleanall:
-	@rm -f questions/*/theory.pdf questions/*/slides.pdf questions/*/short.pdf questions/*/simple.pdf questions/*/examples.ipynb question-shorts.pdf question-simples.pdf
+	@rm -f questions/*/theory.pdf questions/*/slides.pdf questions/*/short.pdf questions/*/simple.pdf questions/*/examples.ipynb questions-short.pdf questions-simple.pdf
 	@echo "собранные артефакты удалены"
 
 help:
