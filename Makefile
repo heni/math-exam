@@ -46,7 +46,7 @@ NB_OUT     := $(NB_SRC:.py=.ipynb)
 # Ноутбуки первыми: они строят картинки, которые вставляют конспект и слайды.
 # При обратном порядке PDF собирается раньше своей картинки и показывает
 # прошлую версию графика, выглядя при этом свежим (ловится tools/check.sh, п. 3).
-all: notebooks theory slides short simple question-shorts.pdf
+all: notebooks theory slides short simple question-shorts.pdf question-simples.pdf
 
 theory:    $(THEORY_PDF)
 slides:    $(SLIDES_PDF)
@@ -94,6 +94,21 @@ question-shorts.pdf: $(SHORT_SRC) $(SHORT_YAML) build/preamble-theory.tex build/
 		--number-sections=false \
 		--metadata title="Экзаменационные билеты по специальности 1.2.2" \
 		--metadata subtitle="Краткие планы ответов" \
+		--metadata toc-title="Вопросы" \
+		--include-in-header=build/preamble-shortscover.tex \
+		-o $@; \
+	rm -f "$$tmp"
+
+# Единый PDF со всеми мини-конспектами: склейка simple.md вопросов в том же
+# порядке. Обложка та же, что у question-shorts (лого в titlehead).
+question-simples.pdf: $(SIMPLE_SRC) $(SIMPLE_YAML) build/preamble-theory.tex build/preamble-simple.tex build/preamble-shortscover.tex tools/simples.sh
+	@echo "==> question-simples"
+	@tmp=$$(mktemp /tmp/question-simples-XXXX.md); \
+	bash tools/simples.sh > "$$tmp"; \
+	$(PANDOC) "$$tmp" --defaults $(SIMPLE_YAML) --toc --toc-depth=1 \
+		--number-sections=false \
+		--metadata title="Экзаменационные билеты по специальности 1.2.2" \
+		--metadata subtitle="Мини-конспекты (простым языком)" \
 		--metadata toc-title="Вопросы" \
 		--include-in-header=build/preamble-shortscover.tex \
 		-o $@; \
@@ -147,7 +162,7 @@ clean:
 # Полная очистка — редкая операция (пересборка всего с нуля):
 # артефакты закоммичены как доставляемые, их удаление затрагивает все вопросы.
 cleanall:
-	@rm -f questions/*/theory.pdf questions/*/slides.pdf questions/*/short.pdf questions/*/simple.pdf questions/*/examples.ipynb question-shorts.pdf
+	@rm -f questions/*/theory.pdf questions/*/slides.pdf questions/*/short.pdf questions/*/simple.pdf questions/*/examples.ipynb question-shorts.pdf question-simples.pdf
 	@echo "собранные артефакты удалены"
 
 help:
