@@ -101,11 +101,11 @@ questions-short.pdf: $(SHORT_SRC) $(SHORT_YAML) build/preamble-theory.tex build/
 
 # Единый PDF со всеми мини-конспектами: склейка simple.md вопросов в том же
 # порядке. Обложка та же, что у questions-short (лого в titlehead).
-questions-simple.pdf: $(SIMPLE_SRC) $(SIMPLE_YAML) build/preamble-theory.tex build/preamble-simple.tex build/preamble-shortscover.tex tools/simples.sh
+questions-simple.pdf: $(SIMPLE_SRC) build/defaults-questions-simple.yaml build/preamble-theory.tex build/preamble-simple.tex build/preamble-questions-simple.tex build/preamble-shortscover.tex tools/simples.sh
 	@echo "==> questions-simple"
 	@tmp=$$(mktemp /tmp/questions-simple-XXXX.md); \
 	bash tools/simples.sh > "$$tmp"; \
-	$(PANDOC) "$$tmp" --defaults $(SIMPLE_YAML) --toc --toc-depth=1 \
+	$(PANDOC) "$$tmp" --defaults build/defaults-questions-simple.yaml --toc --toc-depth=1 \
 		--number-sections=false \
 		--metadata title="Экзаменационные билеты по специальности 1.2.2" \
 		--metadata subtitle="Мини-конспекты (простым языком)" \

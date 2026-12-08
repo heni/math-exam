@@ -71,7 +71,7 @@ $f\in V_j\Leftrightarrow f(2\cdot)\in V_{j+1}$; $V_0$ инвариантно п�
 Пример Хаара: $V_j$ — кусочно постоянные на
 диадических интервалах, $\varphi=\mathbb 1_{[0,1)}$. Так как $\varphi\in
 V_0\subset V_1$, справедливо **масштабное уравнение**
-$\varphi(x)=\sqrt2\sum_nh_n\varphi(2x-n)$, $h_n=\scal{\varphi}{\varphi_{1,n}}$;
+$$\varphi(x)=\sqrt2\sum_nh_n\varphi(2x-n),\qquad h_n=\scal{\varphi}{\varphi_{1,n}};$$
 **маска** $m_0(\xi)=\frac{1}{\sqrt2}\sum_nh_ne^{-in\xi}$, в частотной
 области $\hat\varphi(\xi)=m_0(\xi/2)\hat\varphi(\xi/2)$, то есть
 $\hat\varphi(\xi)=\hat\varphi(0)\prod_{j\ge1}m_0(2^{-j}\xi)$.
@@ -87,9 +87,9 @@ $\frac{A}{2\pi}\le\sum_l\abs{\hat\varphi(\xi+2\pi l)}^2\le\frac{B}{2\pi}$;
 ортонормировка — делением образа на корень из периодизованной суммы.
 
 **Теорема Малла — Мейер.** По КМА с маской $m_0$ вейвлет
-$$\hat\psi(\xi)=-e^{-i\xi/2}\overline{m_0(\xi/2+\pi)}\,\hat\varphi(\xi/2),
-\qquad\text{то есть}\qquad
-\psi(x)=\sqrt2\sum_ng_n\varphi(2x-n),\quad g_n=(-1)^n\overline{h_{1-n}},$$
+$$\hat\psi(\xi)=-e^{-i\xi/2}\overline{m_0(\xi/2+\pi)}\,\hat\varphi(\xi/2),$$
+то есть
+$$\psi(x)=\sqrt2\sum_ng_n\varphi(2x-n),\qquad g_n=(-1)^n\overline{h_{1-n}},$$
 даёт ортогональное разложение $V_{j+1}=V_j\oplus W_j$ с $W_j\perp W_{j'}$
 ($j\ne j'$), $L_2=\bigoplus_jW_j$; $\{\psi_{j,k}\}$ с
 $\psi_{j,k}(x)=2^{j/2}\psi(2^jx-k)$ — ОН-базис $L_2$ и

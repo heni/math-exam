@@ -61,8 +61,9 @@ done
 # То же для questions-simple.pdf: свежесть против самого нового simple.md и
 # всех прочих источников сборника (зеркало shorts-гейта выше).
 latest_simple=$(ls -t questions/*/simple.md 2>/dev/null | head -1)
-for src in "$latest_simple" tools/simples.sh build/defaults-simple.yaml \
-           build/preamble-theory.tex build/preamble-simple.tex build/preamble-shortscover.tex; do
+for src in "$latest_simple" tools/simples.sh build/defaults-questions-simple.yaml \
+           build/preamble-theory.tex build/preamble-simple.tex \
+           build/preamble-questions-simple.tex build/preamble-shortscover.tex; do
   [ -n "$src" ] && [ -e "$src" ] || continue
   if [ -e questions-simple.pdf ] && [ "$src" -nt questions-simple.pdf ]; then
     bad "questions-simple.pdf старше $src — нужен make"

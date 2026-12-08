@@ -1,0 +1,36 @@
+# Сборка единого questions-simple.pdf: склейка simple.md всех вопросов в
+# компактном формате — ответ на вопрос занимает один лист при двусторонней
+# печати (2 страницы). Одна колонка (длинные выключные формулы в двух
+# колонках вылезали за поле; выключные формулы уменьшены), кегль меньше одиночного simple.pdf, поля шире
+# (под переплёт); пути относительно корня, pandoc из корня.
+to: latex
+pdf-engine: xelatex
+include-in-header:
+  - build/preamble-theory.tex
+  - build/preamble-simple.tex
+  - build/preamble-questions-simple.tex
+resource-path:
+  - .
+  - assets
+variables:
+  documentclass: scrartcl
+  classoption:
+    - parskip=half
+    - twocolumn
+    # отдельная титульная страница: форматка займёт ровно 2 страницы
+    # (титул + содержание с легендой), вопросы начнутся с третьей
+    - titlepage
+    # двусторонняя сборка: cleardoublepage ведёт на нечётную страницу
+    - twoside
+  mainfont: DejaVu Serif
+  sansfont: Lato
+  monofont: DejaVu Sans Mono
+  lang: ru
+  # KOMA-Script принимает произвольный кегль только ключом fontsize=..., голая
+  # опция «8.5pt» молча игнорируется (warning «Unused global option»).
+  fontsize: fontsize=8.5pt
+  geometry: margin=18mm
+  linestretch: 1.0
+  colorlinks: true
+  linkcolor: teal
+  urlcolor: teal
