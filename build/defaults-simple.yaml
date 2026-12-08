@@ -1,0 +1,28 @@
+# Сборка упрощённого мини-конспекта: Markdown + TeX -> xelatex -> PDF.
+# simple.pdf — повествовательное изложение темы простым языком (ориентир —
+# 2–3 страницы), кегль конспектный, поля чуть уже; пути относительно корня,
+# pandoc запускается ИЗ КОРНЯ.
+to: latex
+pdf-engine: xelatex
+number-sections: true
+toc: false
+include-in-header:
+  - build/preamble-theory.tex
+  - build/preamble-simple.tex
+resource-path:
+  - .
+  - assets
+variables:
+  documentclass: scrartcl
+  classoption:
+    - parskip=half
+  mainfont: DejaVu Serif
+  sansfont: Lato
+  monofont: DejaVu Sans Mono
+  lang: ru
+  fontsize: 10pt
+  geometry: margin=15mm
+  linestretch: 1.0
+  colorlinks: true
+  linkcolor: teal
+  urlcolor: teal

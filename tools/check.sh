@@ -40,7 +40,7 @@ done
 [ "$missing_img" -eq 0 ] && note "чисто"
 
 echo "== 3. PDF старше своего источника =="
-for src in questions/*/theory.md questions/*/slides.md questions/*/short.md; do
+for src in questions/*/theory.md questions/*/slides.md questions/*/short.md questions/*/simple.md; do
   [ -e "$src" ] || continue
   pdf="${src%.md}.pdf"
   if [ -e "$pdf" ] && [ "$src" -nt "$pdf" ]; then bad "$pdf старше $src — нужен make"; fi
@@ -389,7 +389,8 @@ echo "== 13. Текст, пропавший из собранного PDF =="
 python3 - <<'PYLOST'
 import re, glob, subprocess, sys
 bad = 0
-for md in sorted(glob.glob('questions/*/slides.md') + glob.glob('questions/*/theory.md')):
+for md in sorted(glob.glob('questions/*/slides.md') + glob.glob('questions/*/theory.md')
+                   + glob.glob('questions/*/simple.md')):
     pdf = md[:-3] + '.pdf'
     try:
         out = subprocess.run(['pdftotext', '-raw', pdf, '-'], capture_output=True, text=True, check=True).stdout
@@ -453,7 +454,7 @@ case "$branch" in
                 git status --porcelain | awk '{print $2}'
               } | sort -u | while read -r f; do
                 case "$f" in
-                  questions/*/theory.pdf|questions/*/slides.pdf|questions/*/short.pdf|questions/*/examples.ipynb|questions/*/figures/*.pdf)
+                  questions/*/theory.pdf|questions/*/slides.pdf|questions/*/short.pdf|questions/*/simple.pdf|questions/*/examples.ipynb|questions/*/figures/*.pdf)
                     case "$f" in
                       "$qdir"/*) : ;;
                       *) echo "  [!] $f — артефакт не каталога $qdir в ветке $branch" ;;
