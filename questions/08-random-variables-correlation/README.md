@@ -291,6 +291,9 @@ $e^{-c/2}$, многомерное неравенство Чебышёва — �
 - [x] `theory.md` → `theory.pdf`
 - [x] `examples.py` → `examples.ipynb`
 - [x] `slides.md` → `slides.pdf`
+- [x] `short.md` → `short.pdf`
+- [x] `simple.md` → `simple.pdf` (упрощённый мини-конспект, 3 страницы;
+      петля prose CLEAN за 3 цикла, 2026-12-08)
 - [x] глоссарий пополнен (`docs/glossary.md`)
 - [x] review-fix loop пройден (профили `proof`, `prose`, `data`)
 
