@@ -77,8 +77,8 @@ $\{A_{22},C_1\}$ наблюдаема и $\chi_{A-VC}=\chi_{A_{11}}\cdot\chi_{A_
 
 **Структура.** Линейная система $\dot{\hat x}=F\hat x+Gy+Hu$, точно
 воспроизводящая состояние при совпадении начальных условий, обязана иметь вид
-$$H=B,\quad F=A-VC,\quad G=V:\qquad
-\dot{\hat x}=A\hat x+Bu+V(y-C\hat x).$$
+$H=B$, $F=A-VC$, $G=V$:
+$$\dot{\hat x}=A\hat x+Bu+V(y-C\hat x).$$
 *Идея:* вычитание уравнений в момент совпадения $\hat x(t_0)=x(t_0)$ даёт
 $(A-GC-F)x(t_0)+(B-H)u(t_0)=0$ при всех $x(t_0)$, $u(t_0)$ — обе матрицы
 нулевые. Это копия модели объекта плюс коррекция по невязке выхода с матрицей
@@ -124,8 +124,8 @@ $$\dot{\hat\zeta}=WA(D\hat\zeta+\widetilde Cy)+WBu+V\bigl(\dot y-CA(D\hat\zeta+\
 измерение сокращаются.
 
 Производную $\dot y$ устраняют заменой $\zeta_2=\hat\zeta-Vy$:
-$$\dot\zeta_2=(W-VC)\bigl(AD\zeta_2+A(DV+\widetilde C)y+Bu\bigr),\qquad
-\hat x=\widetilde Cy+DVy+D\zeta_2,$$
+$$\dot\zeta_2=(W-VC)\bigl(AD\zeta_2+A(DV+\widetilde C)y+Bu\bigr),$$
+$$\hat x=\widetilde Cy+DVy+D\zeta_2,$$
 динамика порядка $n-m$ с входами $(u,y)$, ошибка прежняя. **Назначение
 спектра:** при наблюдаемости для любого вещественного $\varphi_{\text{ж}}$
 степени $n-m$ есть $V$ с $\chi_{(W-VC)AD}=\varphi_{\text{ж}}$; устойчивый

@@ -7,8 +7,8 @@ subtitle: "Мини-конспект"
 
 **Метрика** (англ. *metric*) на множестве $X\ne\emptyset$ — функция
 $\rho\colon X\times X\to\R$ со свойствами при всех $x,y,z$:
-$$\rho(x,y)\ge0,\quad \rho(x,y)=0\Leftrightarrow x=y;\qquad
-\rho(x,y)=\rho(y,x);\qquad \rho(x,z)\le\rho(x,y)+\rho(y,z).$$
+$$\rho(x,y)\ge0,\quad \rho(x,y)=0\Leftrightarrow x=y;$$
+$$\rho(x,y)=\rho(y,x);\qquad \rho(x,z)\le\rho(x,y)+\rho(y,z).$$
 Сходимость $x_n\to x$: $\rho(x_n,x)\to0$. **Фундаментальность** (англ. *Cauchy
 sequence*): $\rho(x_n,x_m)<\varepsilon$ при $n,m>N$. **Полнота** (англ.
 *completeness*): всякая фундаментальная последовательность сходится к элементу
@@ -60,7 +60,7 @@ $\rho(gx,gy)\le\alpha\rho(x,y)$, $\alpha<1$. Сжатие полного про�
 
 **Норма** (англ. *norm*) — $\norm{x}\ge0$, $\norm{x}=0\Leftrightarrow x=0$;
 $\norm{\lambda x}=\abs{\lambda}\norm{x}$; $\norm{x+y}\le\norm{x}+\norm{y}$.
-Индуцированная метрика $\rho(x,y)=\norm{x-y}$. **Банахово пространство** (англ.
+Индуцированная метрика $\rho=\norm{x-y}$. **Банахово пространство** (англ.
 *Banach space*) — полное нормированное.
 
 Примеры: $\mathbb F^n$ (где $\mathbb F$ — $\R$ или $\C$) с $\norm{x}_p$;

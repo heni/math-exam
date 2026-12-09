@@ -138,8 +138,8 @@ $V_t(x)=\min_u[\Phi_t(x,u)+V_{t+1}(F_t(x,u))]$, $V_N=\Theta$. **Теорема
 $\Phi_t(x,\cdot)+V_{t+1}(F_t(x,\cdot))$ и $\Phi_t(x,\cdot)$ на $U$
 оптимальное управление и
 $p_t=-\nabla V_{t+1}(x^{*}_{t+1})$ удовлетворяют
-$$u_t^{*}\in\arg\max_{u\in U}H_t(x_t^{*},u,p_t),\qquad
-p_{t-1}=-\partial_x\Phi_t+\bigl(\partial_xF_t\bigr)^{\T}p_t,\qquad
+$$u_t^{*}\in\arg\max_{u\in U}H_t(x_t^{*},u,p_t),$$
+$$p_{t-1}=-\partial_x\Phi_t+\bigl(\partial_xF_t\bigr)^{\T}p_t,\qquad
 H_t=-\Phi_t+p^{\T}F_t,$$
 с $p_{N-1}=-\nabla\Theta(x_N^{*})$. *Идеи:* максимум $H$ — из вариационного
 неравенства для выпуклой по $u$ суммы ($H_t$ вогнута по $u$);

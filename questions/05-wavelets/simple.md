@@ -37,8 +37,8 @@ $e^{i\eta t}e^{-t^2/2}$, $\eta\approx6$), «мексиканская шляпа�
 $C_\psi=2\pi\int\abs{\hat\psi(\xi)}^2/\abs{\xi}\,d\xi<\infty$.
 Неформальность: особенность в нуле обязана компенсироваться
 $\hat\psi(0)=0$ — нулевым средним. **Разложение единицы:**
-$$\iint(Wf)(a,b)\overline{(Wg)(a,b)}\,\frac{da\,db}{a^2}=C_\psi\scal{f}{g},
-\qquad f=\frac{1}{C_\psi}\iint(Wf)(a,b)\psi^{a,b}\,\frac{da\,db}{a^2}.$$
+$$\iint(Wf)(a,b)\overline{(Wg)(a,b)}\,\frac{da\,db}{a^2}=C_\psi\scal{f}{g},$$
+$$f=\frac{1}{C_\psi}\iint(Wf)(a,b)\psi^{a,b}\,\frac{da\,db}{a^2}.$$
 *Идея:* образ $(Wf)(a,\cdot)$ по $b$ есть $|a|^{1/2}\sqrt{2\pi}\hat f
 \overline{\hat\psi(a\cdot)}$; равенство Парсеваля по $b$, деление на $a^2$
 и интегрирование по $a$ с заменой $\zeta=a\xi$ — внутренний интеграл
@@ -129,8 +129,8 @@ $\mu\simeq0{,}2$ — гладкость растёт с $p$, цена — рос
 **Каскад Малла.** Для $a_{j,k}=\scal{f}{\varphi_{j,k}}$,
 $d_{j,k}=\scal{f}{\psi_{j,k}}$:
 $$a_{j,k}=\sum_n\overline{h_{n-2k}}\,a_{j+1,n},\qquad
-d_{j,k}=\sum_n\overline{g_{n-2k}}\,a_{j+1,n},\qquad
-a_{j+1,n}=\sum_kh_{n-2k}a_{j,k}+\sum_kg_{n-2k}d_{j,k}.$$
+d_{j,k}=\sum_n\overline{g_{n-2k}}\,a_{j+1,n},$$
+$$a_{j+1,n}=\sum_kh_{n-2k}a_{j,k}+\sum_kg_{n-2k}d_{j,k}.$$
 *Идея:* масштабные уравнения для $\varphi_{j,k}$ и $\psi_{j,k}$ через
 $\varphi_{j+1,n}$ (сдвиг и растяжение исходного), подстановка в
 определения коэффициентов. При финитной маске из $K$ коэффициентов уровень
