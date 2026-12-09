@@ -196,7 +196,8 @@ $1=\lvert\varphi(\sum l_ih^{(i)})\rvert\le\norm{\varphi}\,\norm{\sum l_ih^{(i)}}
 **Оптимальное восстановление.** По $y=Kx+z$, $\norm{z}\le\varepsilon$,
 оценивается $L(x)$; минимаксная ошибка (минимум по всем оценивателям
 худшей ошибки) равна
-$$E^{*}(\varepsilon)=\frac{\omega(2\varepsilon)}{2},\qquad\omega(\varepsilon)=\sup\{\abs{L(x_1)-L(x_2)}:\norm{K(x_1-x_2)}\le\varepsilon\}$$
+$$E^{*}(\varepsilon)=\omega(2\varepsilon)/2,\quad
+\omega(\varepsilon)=\sup_{\norm{K(x_1-x_2)}\le\varepsilon}\abs{L(x_1)-L(x_2)}$$
 — модуль непрерывности $L$ по данным $K$; достигает её центральный
 алгоритм (середина отрезка $[\inf L,\sup L]$ по допустимым $x$; теорема
 Donoho, 1989).
